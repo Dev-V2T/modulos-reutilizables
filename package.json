@@ -1,0 +1,12 @@
+{
+  "name": "modulos-reutilizables",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paquetes reutilizables (seguridad, CRUD, reglas de negocio, y más) para acelerar el arranque de nuevos proyectos Next.js/Supabase en Dev-V2T",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

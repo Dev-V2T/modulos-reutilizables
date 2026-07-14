@@ -1,0 +1,67 @@
+{
+  "name": "@modulos/deduplication",
+  "version": "0.1.0",
+  "description": "Detección de contactos/clientes duplicados entre vendedores o entre carteras de clientes distintas dentro de un mismo tenant: normalización, blocking, scoring por similitud y armado de propuestas de fusión revisables por un humano. Aislamiento estricto por tenant (nunca compara ni agrupa contactos de tenants distintos) y visibilidad de sugerencias por rol/equipo vía @modulos/security-core (mismo patrón own/team/all que @modulos/scheduling). Agnóstico del esquema de contactos de la app consumidora: no asume ni impone una tabla de contactos propia.",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "sql",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./visibility": {
+      "types": "./dist/visibility/index.d.ts",
+      "import": "./dist/visibility/index.js"
+    },
+    "./security": {
+      "types": "./dist/security/index.d.ts",
+      "import": "./dist/security/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "peerDependencies": {
+    "@modulos/security-core": "workspace:*",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@modulos/security-core": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@modulos/security-core": "workspace:*",
+    "@types/node": "^20.14.0",
+    "eslint": "^9.9.0",
+    "next": "^15.2.3",
+    "tsup": "^8.2.4",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.5",
+    "zod": "^4.0.0"
+  }
+}

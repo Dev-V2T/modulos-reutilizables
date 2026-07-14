@@ -1,0 +1,58 @@
+{
+  "name": "@modulos/user-management",
+  "version": "0.1.0",
+  "description": "Usuarios, equipos, invitaciones y jerarquías organizacionales sobre @modulos/security-core. Diseño + esqueleto (Tier 3): tipos y wiring de Server Actions completos, lógica pura (jerarquía de organizaciones, reglas de membresía, tokens de invitación) implementada; el I/O contra Postgres queda en stubs documentados (ver README).",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "sql",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "server-only": "^0.0.1"
+  },
+  "peerDependencies": {
+    "@modulos/security-core": "workspace:*",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@modulos/security-core": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@modulos/security-core": "workspace:*",
+    "@types/node": "^20.14.0",
+    "eslint": "^9.9.0",
+    "next": "^15.2.3",
+    "tsup": "^8.2.4",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.5",
+    "zod": "^4.0.0"
+  }
+}

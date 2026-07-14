@@ -1,0 +1,79 @@
+{
+  "name": "@modulos/support-tickets",
+  "version": "0.1.0",
+  "description": "Tickets de soporte (interno o de cliente final): estados, prioridad/SLA y asignación a un responsable. Compone @modulos/security-core (authz/auditoría), @modulos/business-rules (máquina de estados de status) y @modulos/crud-kit (CRUD base) en vez de reimplementarlos. Esqueleto inicial: diseño cerrado, implementación de wiring parcial.",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./actions": {
+      "types": "./dist/actions/index.d.ts",
+      "import": "./dist/actions/index.js"
+    },
+    "./crud": {
+      "types": "./dist/crud/index.d.ts",
+      "import": "./dist/crud/index.js"
+    },
+    "./notifications": {
+      "types": "./dist/notifications/index.d.ts",
+      "import": "./dist/notifications/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "peerDependencies": {
+    "@modulos/security-core": "workspace:*",
+    "@modulos/business-rules": "workspace:*",
+    "@modulos/crud-kit": "workspace:*",
+    "@modulos/notifications": "workspace:*",
+    "@supabase/supabase-js": "^2.45.0",
+    "next": ">=15.2.3",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@modulos/notifications": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@modulos/security-core": "workspace:*",
+    "@modulos/business-rules": "workspace:*",
+    "@modulos/crud-kit": "workspace:*",
+    "@modulos/notifications": "workspace:*",
+    "@supabase/supabase-js": "^2.45.0",
+    "@types/node": "^20.14.0",
+    "eslint": "^9.9.0",
+    "next": "^15.2.3",
+    "tsup": "^8.2.4",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.5",
+    "zod": "^4.0.0"
+  }
+}

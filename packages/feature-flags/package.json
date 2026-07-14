@@ -1,0 +1,63 @@
+{
+  "name": "@modulos/feature-flags",
+  "version": "0.1.0",
+  "description": "Activación/desactivación de funcionalidades por cliente (tenant) sin redeploy: definiciones globales + overrides por tenant, kill switches global y por-tenant, resolución de precedencia pura y cacheable. Mutar un flag es un permiso de alto privilegio (MFA fresco por defecto vía @modulos/security-core) — un flag mal puesto puede exponer datos sensibles. Estado: diseño + esqueleto (tier 3 del build nocturno, ver docs/PLAN-MODULOS.md).",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "sql",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./security": {
+      "types": "./dist/security/index.d.ts",
+      "import": "./dist/security/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "peerDependencies": {
+    "@modulos/security-core": "workspace:*",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@modulos/security-core": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@modulos/security-core": "workspace:*",
+    "@types/node": "^20.14.0",
+    "eslint": "^9.9.0",
+    "next": "^15.2.3",
+    "tsup": "^8.2.4",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.5",
+    "zod": "^4.0.0"
+  }
+}

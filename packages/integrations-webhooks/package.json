@@ -1,0 +1,86 @@
+{
+  "name": "@modulos/integrations-webhooks",
+  "version": "0.1.0",
+  "description": "Webhooks entrantes/salientes y API keys por cliente con scopes y rate limiting. Ninguna API key se emite sin al menos un scope explícito; las API keys se resuelven a un Subject de @modulos/security-core para reutilizar can() sin reimplementar autorización.",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "sql",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./api-keys": {
+      "types": "./dist/api-keys/index.d.ts",
+      "import": "./dist/api-keys/index.js"
+    },
+    "./rate-limit": {
+      "types": "./dist/rate-limit/index.d.ts",
+      "import": "./dist/rate-limit/index.js"
+    },
+    "./webhooks-in": {
+      "types": "./dist/webhooks-in/index.d.ts",
+      "import": "./dist/webhooks-in/index.js"
+    },
+    "./webhooks-out": {
+      "types": "./dist/webhooks-out/index.d.ts",
+      "import": "./dist/webhooks-out/index.js"
+    },
+    "./security": {
+      "types": "./dist/security/index.d.ts",
+      "import": "./dist/security/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "server-only": "^0.0.1"
+  },
+  "peerDependencies": {
+    "@modulos/security-core": "workspace:*",
+    "next": ">=15.2.3",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@modulos/security-core": {
+      "optional": false
+    },
+    "next": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "@modulos/security-core": "workspace:*",
+    "@types/node": "^20.14.0",
+    "eslint": "^9.9.0",
+    "next": "^15.2.3",
+    "tsup": "^8.2.4",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.5",
+    "zod": "^4.0.0"
+  }
+}

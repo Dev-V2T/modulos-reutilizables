@@ -1,0 +1,35 @@
+import { defineConfig } from "tsup";
+
+export default defineConfig({
+  entry: {
+    index: "src/index.ts",
+    "auth/index": "src/auth/index.ts",
+    "authz/index": "src/authz/index.ts",
+    "actions/index": "src/actions/index.ts",
+    "audit/index": "src/audit/index.ts",
+    "validation/index": "src/validation/index.ts",
+    "security/index": "src/security/index.ts",
+    "config/index": "src/config/index.ts",
+    "storage/index": "src/storage/index.ts",
+    "testing/index": "src/testing/index.ts",
+  },
+  format: ["esm"],
+  dts: true,
+  sourcemap: true,
+  clean: true,
+  splitting: false,
+  treeshake: true,
+  target: "es2022",
+  outDir: "dist",
+  external: [
+    "next",
+    "next/headers",
+    "next/navigation",
+    "@supabase/ssr",
+    "@supabase/supabase-js",
+    "zod",
+    "react",
+    "react-dom",
+    "server-only",
+  ],
+});
